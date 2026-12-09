@@ -501,4 +501,25 @@
   document.querySelectorAll('.chat-quick-actions .chip').forEach((chip) => {
     chip.addEventListener('click', () => sendChat(chip.dataset.q));
   });
+
+  // Bot Qualifier Checker
+  const chkWeight = document.getElementById('chk-weight');
+  const chkMode = document.getElementById('chk-mode');
+  const chkResult = document.getElementById('chk-result');
+  function updateChecker() {
+    const w = parseFloat(chkWeight.value) || 0;
+    const mode = chkMode.value;
+    const matches = [];
+    if (mode === 'autonomous' && w <= 2) matches.push('Turbo Line Follower', 'Micromouse Maze');
+    if (mode === 'rc' && w <= 3) matches.push('RoboSoccer 2v2');
+    if (mode === 'rc' && w <= 15) matches.push('BattleBots Arena');
+    if (mode === 'aerial' && w <= 2) matches.push('FPV Drone Sprint');
+    if (mode === 'ai') matches.push('TomoGPTchi AI Challenge');
+    chkResult.textContent = matches.length
+      ? '✅ Qualified for: ' + matches.join(', ')
+      : '⚠️ Exceeds standard weight/mode limits — check BattleBots (15kg max).';
+  }
+  chkWeight.addEventListener('input', updateChecker);
+  chkMode.addEventListener('change', updateChecker);
+  updateChecker();
 })();
